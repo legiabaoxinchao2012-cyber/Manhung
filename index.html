@@ -1,124 +1,276 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thử nghiệm nhúng Văn miếu Trấn Biên 360°</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0b1120;
-      color: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: #1e293b;
-      border-bottom: 1px solid #334155;
-      padding: 14px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .title-group h1 {
-      font-size: 18px;
-      color: #fbbf24;
-    }
-    .title-group p {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-top: 2px;
-    }
-    .btn-open {
-      background: #d97706;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      transition: background 0.2s;
-    }
-    .btn-open:hover {
-      background: #b45309;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-      gap: 12px;
-    }
-    .notice {
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      color: #fde68a;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .iframe-wrapper {
-      flex: 1;
-      width: 100%;
-      min-height: 75vh;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      overflow: hidden;
-      position: relative;
-    }
-    iframe {
-      width: 100%;
-      height: 75vh;
-      border: none;
-      display: block;
-    }
-    footer {
-      text-align: center;
-      padding: 12px;
-      font-size: 12px;
-      color: #64748b;
-      border-top: 1px solid #1e293b;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Văn Miếu Trấn Biên 360°</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0F0D0C',
+                        charcoal: '#1A1614',
+                        gold: {
+                            DEFAULT: '#D4A359',
+                            light: '#EBC37E',
+                            dim: 'rgba(212, 163, 89, 0.25)'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background-color: #0F0D0C;
+            color: #F5EFE6;
+            overflow: hidden;
+        }
+
+        /* Hiệu ứng chuyển mượt iframe */
+        .view-fade {
+            transition: opacity 0.35s ease;
+        }
+    </style>
 </head>
-<body>
-  <header>
-    <div class="title-group">
-      <h1>Tham quan số 360° Văn miếu Trấn Biên</h1>
-      <p>Nguồn tư liệu: Cổng thông tin số hóa Bảo tàng Đồng Nai</p>
-    </div>
-    <a class="btn-open" href="https://tranbien.baotangdongnai.com.vn/" target="_blank" rel="noopener noreferrer">
-      Mở trang gốc ở tab mới ↗
-    </a>
-  </header>
+<body class="font-sans flex flex-col h-screen w-screen select-none">
 
-  <main>
-    <div class="notice">
-      Nếu khung bên dưới bị trắng hoặc báo <strong>từ chối kết nối</strong> do trang gốc chặn nhúng iframe, vui lòng nhấn nút <strong>"Mở trang gốc ở tab mới ↗"</strong> ở góc trên bên phải.
-    </div>
+    <!-- HEADER GỌN NHẸ (Cố định phía trên) -->
+    <header id="top-bar" class="h-14 sm:h-16 bg-charcoal/95 backdrop-blur-md border-b border-gold/30 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30">
+        
+        <!-- Tiêu đề nhỏ -->
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                <i class="fa-solid fa-landmark text-sm"></i>
+            </span>
+            <h1 class="font-serif text-base sm:text-xl font-bold text-gold-light truncate">
+                Văn Miếu Trấn Biên <span class="text-xs font-sans font-normal text-gold/80 ml-1">360°</span>
+            </h1>
+        </div>
 
-    <div class="iframe-wrapper">
-      <iframe
-        src="https://tranbien.baotangdongnai.com.vn/"
-        title="Tham quan 360 Văn miếu Trấn Biên"
-        loading="lazy"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </main>
+        <!-- Thanh chọn 3 góc nhìn -->
+        <nav id="angle-tabs" class="flex items-center bg-obsidian/90 p-1 rounded-xl border border-gold/25 gap-1">
+            <button id="btn-angle-0" onclick="selectAngle(0)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow">
+                Góc 1
+            </button>
+            <button id="btn-angle-1" onclick="selectAngle(1)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5">
+                Góc 2
+            </button>
+            <button id="btn-angle-2" onclick="selectAngle(2)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5">
+                Góc 3
+            </button>
+        </nav>
 
-  <footer>
-    Dữ liệu hiển thị từ https://tranbien.baotangdongnai.com.vn/
-  </footer>
+        <!-- Công cụ: Xem 3 góc / Toàn màn hình -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button id="btn-toggle-grid" onclick="toggleGridMode()" title="Xem cả 3 góc cùng lúc" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold/20 text-gold-light border border-gold/30 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
+                <i id="grid-icon" class="fa-solid fa-table-columns"></i>
+                <span id="grid-text" class="hidden md:inline">Xem 3 góc</span>
+            </button>
+
+            <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Toàn màn hình" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                <i id="fs-icon" class="fa-solid fa-expand"></i>
+                <span id="fs-text" class="hidden md:inline">Toàn màn hình</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- KHUNG HIỂN THỊ CHÍNH (Chiếm toàn bộ phần màn hình còn lại) -->
+    <main class="relative flex-1 w-full h-full bg-obsidian overflow-hidden">
+        
+        <!-- CHẾ ĐỘ 1: XEM TỪNG GÓC FULL VIEWPORT -->
+        <div id="single-container" class="relative w-full h-full">
+            <!-- Vòng xoay tải nhẹ -->
+            <div id="loader" class="absolute inset-0 flex items-center justify-center bg-obsidian z-10 pointer-events-none transition-opacity duration-300">
+                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-gold"></i>
+            </div>
+
+            <iframe 
+                id="streetview-frame"
+                src="https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469" 
+                class="w-full h-full border-0 view-fade"
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin"
+                onload="hideLoader()">
+            </iframe>
+
+            <!-- Nhãn góc nhỏ tinh tế ở góc dưới trái -->
+            <div class="absolute bottom-4 left-4 z-20 pointer-events-none bg-charcoal/85 backdrop-blur-md border border-gold/35 px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                <span id="angle-caption" class="text-xs sm:text-sm font-medium text-gold-light">Góc 1 — Sân Hành Lễ & Nhà Bái Đường</span>
+            </div>
+
+            <!-- Nút chuyển nhanh trái / phải -->
+            <button onclick="prevAngle()" aria-label="Góc trước" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-charcoal/80 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 flex items-center justify-center shadow-lg transition backdrop-blur-sm">
+                <i class="fa-solid fa-chevron-left text-sm"></i>
+            </button>
+            <button onclick="nextAngle()" aria-label="Góc sau" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-charcoal/80 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 flex items-center justify-center shadow-lg transition backdrop-blur-sm">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+            </button>
+        </div>
+
+        <!-- CHẾ ĐỘ 2: CHIA LƯỚI CẢ 3 GÓC CÙNG LÚC -->
+        <div id="grid-container" class="hidden w-full h-full grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gold/30">
+            <!-- Góc 1 -->
+            <div class="relative w-full h-full">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
+                    <span>Góc 1</span>
+                    <button onclick="zoomAngle(0)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+            <!-- Góc 2 -->
+            <div class="relative w-full h-full">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
+                    <span>Góc 2</span>
+                    <button onclick="zoomAngle(1)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1797329064302!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVsTHpkd1FF!2m2!1d10.96447936106239!2d106.8017261289868!3f60!4f0!5f0.7820865974627469" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+            <!-- Góc 3 -->
+            <div class="relative w-full h-full">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
+                    <span>Góc 3</span>
+                    <button onclick="zoomAngle(2)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+                </div>
+                <iframe src="https://www.google.com/maps/embed?pb=!4v1797329097524!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHV0dWV5VEE.!2m2!1d10.96454543726037!2d106.8014722885198!3f8.251619154556408!4f-40.524149331680654!5f0.42733955905580623" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Danh sách 3 URL nhúng chính xác
+        const streetViews = [
+            {
+                caption: "Góc 1 — Sân Hành Lễ & Nhà Bái Đường",
+                url: "https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469"
+            },
+            {
+                caption: "Góc 2 — Trục Thần Đạo & Khuê Văn Các",
+                url: "https://www.google.com/maps/embed?pb=!4v1797329064302!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVsTHpkd1FF!2m2!1d10.96447936106239!2d106.8017261289868!3f60!4f0!5f0.7820865974627469"
+            },
+            {
+                caption: "Góc 3 — Cận Cảnh Mái Ngói & Nhà Bia",
+                url: "https://www.google.com/maps/embed?pb=!4v1797329097524!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHV0dWV5VEE.!2m2!1d10.96454543726037!2d106.8014722885198!3f8.251619154556408!4f-40.524149331680654!5f0.42733955905580623"
+            }
+        ];
+
+        let currentIdx = 0;
+        let isGridMode = false;
+
+        function hideLoader() {
+            document.getElementById('loader').classList.add('opacity-0');
+        }
+
+        function showLoader() {
+            document.getElementById('loader').classList.remove('opacity-0');
+        }
+
+        // Chọn góc nhìn 1, 2 hoặc 3
+        function selectAngle(idx) {
+            if (isGridMode) {
+                toggleGridMode();
+            }
+
+            currentIdx = idx;
+            const frame = document.getElementById('streetview-frame');
+            if (frame.src !== streetViews[idx].url) {
+                showLoader();
+                frame.src = streetViews[idx].url;
+            }
+
+            document.getElementById('angle-caption').textContent = streetViews[idx].caption;
+
+            // Cập nhật trạng thái nút
+            for (let i = 0; i < 3; i++) {
+                const btn = document.getElementById(`btn-angle-${i}`);
+                if (i === idx) {
+                    btn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow";
+                } else {
+                    btn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5";
+                }
+            }
+        }
+
+        function prevAngle() {
+            selectAngle((currentIdx - 1 + 3) % 3);
+        }
+
+        function nextAngle() {
+            selectAngle((currentIdx + 1) % 3);
+        }
+
+        // Bật / Tắt chế độ xem cả 3 góc cùng lúc
+        function toggleGridMode() {
+            isGridMode = !isGridMode;
+            const singleEl = document.getElementById('single-container');
+            const gridEl = document.getElementById('grid-container');
+            const gridIcon = document.getElementById('grid-icon');
+            const gridText = document.getElementById('grid-text');
+
+            if (isGridMode) {
+                singleEl.classList.add('hidden');
+                gridEl.classList.remove('hidden');
+                gridIcon.className = "fa-solid fa-square";
+                gridText.textContent = "Xem 1 góc";
+            } else {
+                gridEl.classList.add('hidden');
+                singleEl.classList.remove('hidden');
+                gridIcon.className = "fa-solid fa-table-columns";
+                gridText.textContent = "Xem 3 góc";
+            }
+        }
+
+        function zoomAngle(idx) {
+            selectAngle(idx);
+        }
+
+        // Chế độ toàn màn hình trình duyệt (Fullscreen API)
+        function toggleFullscreen() {
+            const fsIcon = document.getElementById('fs-icon');
+            const fsText = document.getElementById('fs-text');
+
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().then(() => {
+                    fsIcon.className = "fa-solid fa-compress";
+                    fsText.textContent = "Thoát";
+                }).catch(() => {});
+            } else {
+                document.exitFullscreen().then(() => {
+                    fsIcon.className = "fa-solid fa-expand";
+                    fsText.textContent = "Toàn màn hình";
+                }).catch(() => {});
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const fsIcon = document.getElementById('fs-icon');
+            const fsText = document.getElementById('fs-text');
+            if (!document.fullscreenElement) {
+                fsIcon.className = "fa-solid fa-expand";
+                fsText.textContent = "Toàn màn hình";
+            }
+        });
+    </script>
 </body>
 </html>
