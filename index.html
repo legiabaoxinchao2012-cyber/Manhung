@@ -2,33 +2,43 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Văn Miếu Trấn Biên 360°</title>
-    <!-- Tải Tailwind CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Văn Miếu Trấn Biên 360° — Di Sản Văn Hóa Phương Nam</title>
+
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Tải Google Fonts -->
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
     <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        obsidian: '#0F0D0C',
-                        charcoal: '#1A1614',
+                        obsidian: '#0B0908',
+                        charcoal: '#171311',
+                        lacquer: '#231915',
                         gold: {
                             DEFAULT: '#D4A359',
-                            light: '#EBC37E',
-                            dim: 'rgba(212, 163, 89, 0.25)'
+                            light: '#F0CFA0',
+                            bright: '#FFE2B3',
+                            dark: '#9B7032',
+                            dim: 'rgba(212, 163, 89, 0.2)'
                         }
                     },
                     fontFamily: {
                         serif: ['"Playfair Display"', 'serif'],
                         sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 0 30px rgba(212, 163, 89, 0.22)',
+                        'hud': '0 12px 40px -10px rgba(0, 0, 0, 0.85)',
                     }
                 }
             }
@@ -38,138 +48,387 @@
     <style>
         html, body {
             height: 100%;
+            width: 100%;
             margin: 0;
-            background-color: #0F0D0C;
-            color: #F5EFE6;
+            padding: 0;
+            background-color: #0B0908;
+            color: #F6EFE6;
             overflow: hidden;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        /* Hiệu ứng chuyển mượt iframe */
-        .view-fade {
-            transition: opacity 0.35s ease;
+        /* Hiệu ứng sóng âm thanh khi giọng đọc đang phát */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #9B7032, #FFE2B3);
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqPulse 0.9s ease-in-out infinite 0.0s; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqPulse 0.7s ease-in-out infinite 0.2s; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqPulse 1.0s ease-in-out infinite 0.1s; }
+        .eq-playing .eq-bar:nth-child(4) { animation: eqPulse 0.65s ease-in-out infinite 0.3s; }
+        .eq-playing .eq-bar:nth-child(5) { animation: eqPulse 0.85s ease-in-out infinite 0.15s; }
+
+        @keyframes eqPulse {
+            0%, 100% { height: 4px; opacity: 0.65; }
+            50% { height: 16px; opacity: 1; }
+        }
+
+        /* Thanh cuộn tinh tế cho bảng lời bình */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(212, 163, 89, 0.35);
+            border-radius: 9999px;
+        }
+
+        /* Thanh tiến trình audio mượt */
+        input[type="range"].audio-range {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"].audio-range::-webkit-slider-runnable-track {
+            height: 4px;
+            border-radius: 9999px;
+            background: rgba(212, 163, 89, 0.2);
+        }
+        input[type="range"].audio-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 12px;
+            width: 12px;
+            border-radius: 9999px;
+            background: #F0CFA0;
+            margin-top: -4px;
+            box-shadow: 0 0 8px rgba(240, 207, 160, 0.7);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].audio-range:hover::-webkit-slider-thumb {
+            transform: scale(1.25);
+        }
+
+        /* Hiệu ứng vệt sáng nút vàng */
+        @keyframes shimmer {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+            animation: shimmer 3.2s infinite;
         }
     </style>
 </head>
-<body class="font-sans flex flex-col h-screen w-screen select-none">
+<body class="font-sans relative h-screen w-screen select-none">
 
-    <!-- HEADER GỌN NHẸ (Cố định phía trên) -->
-    <header id="top-bar" class="h-14 sm:h-16 bg-charcoal/95 backdrop-blur-md border-b border-gold/30 px-3 sm:px-6 flex items-center justify-between gap-2 shrink-0 z-30">
-        
-        <!-- Tiêu đề nhỏ -->
-        <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center text-gold shrink-0">
-                <i class="fa-solid fa-landmark text-sm"></i>
-            </span>
-            <h1 class="font-serif text-base sm:text-xl font-bold text-gold-light truncate">
-                Văn Miếu Trấn Biên <span class="text-xs font-sans font-normal text-gold/80 ml-1">360°</span>
-            </h1>
-        </div>
+    <!-- FILE ÂM THANH GIỌNG ĐỌC THẬT (Đặt file thuyet-minh.mp3 cùng thư mục với file HTML này) -->
+    <audio id="narration-audio" preload="auto" src="thuyet-minh.mp3"></audio>
+    <!-- Input ẩn dự phòng để chọn file âm thanh từ máy nếu chưa có thuyet-minh.mp3 -->
+    <input type="file" id="audio-file-input" accept="audio/*" class="hidden">
 
-        <!-- Thanh chọn 3 góc nhìn -->
-        <nav id="angle-tabs" class="flex items-center bg-obsidian/90 p-1 rounded-xl border border-gold/25 gap-1">
-            <button id="btn-angle-0" onclick="selectAngle(0)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow">
-                Góc 1
-            </button>
-            <button id="btn-angle-1" onclick="selectAngle(1)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5">
-                Góc 2
-            </button>
-            <button id="btn-angle-2" onclick="selectAngle(2)" class="px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5">
-                Góc 3
-            </button>
-        </nav>
+    <!-- NỀN HIỂN THỊ 360° FULL MÀN HÌNH -->
+    <main class="relative w-full h-full bg-obsidian overflow-hidden">
 
-        <!-- Công cụ: Xem 3 góc / Toàn màn hình -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button id="btn-toggle-grid" onclick="toggleGridMode()" title="Xem cả 3 góc cùng lúc" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold/20 text-gold-light border border-gold/30 text-xs sm:text-sm font-medium transition flex items-center gap-1.5">
-                <i id="grid-icon" class="fa-solid fa-table-columns"></i>
-                <span id="grid-text" class="hidden md:inline">Xem 3 góc</span>
-            </button>
-
-            <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Toàn màn hình" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold/15 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
-                <i id="fs-icon" class="fa-solid fa-expand"></i>
-                <span id="fs-text" class="hidden md:inline">Toàn màn hình</span>
-            </button>
-        </div>
-    </header>
-
-    <!-- KHUNG HIỂN THỊ CHÍNH (Chiếm toàn bộ phần màn hình còn lại) -->
-    <main class="relative flex-1 w-full h-full bg-obsidian overflow-hidden">
-        
         <!-- CHẾ ĐỘ 1: XEM TỪNG GÓC FULL VIEWPORT -->
         <div id="single-container" class="relative w-full h-full">
-            <!-- Vòng xoay tải nhẹ -->
-            <div id="loader" class="absolute inset-0 flex items-center justify-center bg-obsidian z-10 pointer-events-none transition-opacity duration-300">
-                <i class="fa-solid fa-circle-notch fa-spin text-3xl text-gold"></i>
+            <!-- Vòng xoay tải trang -->
+            <div id="loader" class="absolute inset-0 flex flex-col items-center justify-center bg-obsidian/90 z-10 pointer-events-none transition-opacity duration-500">
+                <div class="relative w-14 h-14 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-2 border-gold/20"></div>
+                    <div class="absolute inset-0 rounded-full border-2 border-t-gold animate-spin"></div>
+                    <i class="fa-solid fa-landmark text-gold text-sm"></i>
+                </div>
+                <p class="mt-3 text-xs tracking-[0.2em] uppercase text-gold-light/70">Đang mở không gian 360°...</p>
             </div>
 
+            <!-- Iframe Google Street View -->
             <iframe 
                 id="streetview-frame"
                 src="https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469" 
-                class="w-full h-full border-0 view-fade"
+                class="w-full h-full border-0 transition-opacity duration-300"
                 allowfullscreen="" 
-                loading="lazy" 
+                loading="eager" 
                 referrerpolicy="strict-origin-when-cross-origin"
                 onload="hideLoader()">
             </iframe>
 
-            <!-- Nhãn góc nhỏ tinh tế ở góc dưới trái -->
-            <div class="absolute bottom-4 left-4 z-20 pointer-events-none bg-charcoal/85 backdrop-blur-md border border-gold/35 px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg">
-                <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-                <span id="angle-caption" class="text-xs sm:text-sm font-medium text-gold-light">Góc 1 — Sân Hành Lễ & Nhà Bái Đường</span>
-            </div>
+            <!-- Lớp phủ gradient nhẹ ở mép trên & dưới giúp chữ/HUD nổi bật hơn -->
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-obsidian/80 via-obsidian/30 to-transparent z-10"></div>
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-obsidian/90 via-obsidian/40 to-transparent z-10"></div>
 
-            <!-- Nút chuyển nhanh trái / phải -->
-            <button onclick="prevAngle()" aria-label="Góc trước" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-charcoal/80 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 flex items-center justify-center shadow-lg transition backdrop-blur-sm">
-                <i class="fa-solid fa-chevron-left text-sm"></i>
+            <!-- Nút chuyển góc Trái / Phải -->
+            <button onclick="prevAngle()" title="Góc trước (Phím ←)" aria-label="Góc trước"
+                class="group absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-charcoal/70 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/35 flex items-center justify-center shadow-hud transition-all duration-300 backdrop-blur-md hover:scale-105">
+                <i class="fa-solid fa-chevron-left text-sm transition-transform group-hover:-translate-x-0.5"></i>
             </button>
-            <button onclick="nextAngle()" aria-label="Góc sau" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-charcoal/80 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/40 flex items-center justify-center shadow-lg transition backdrop-blur-sm">
-                <i class="fa-solid fa-chevron-right text-sm"></i>
+            <button onclick="nextAngle()" title="Góc tiếp theo (Phím →)" aria-label="Góc tiếp theo"
+                class="group absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-charcoal/70 hover:bg-gold text-gold-light hover:text-obsidian border border-gold/35 flex items-center justify-center shadow-hud transition-all duration-300 backdrop-blur-md hover:scale-105">
+                <i class="fa-solid fa-chevron-right text-sm transition-transform group-hover:translate-x-0.5"></i>
             </button>
         </div>
 
-        <!-- CHẾ ĐỘ 2: CHIA LƯỚI CẢ 3 GÓC CÙNG LÚC -->
-        <div id="grid-container" class="hidden w-full h-full grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gold/30">
+        <!-- CHẾ ĐỘ 2: CHIA LƯỚI 3 GÓC CÙNG LÚC -->
+        <div id="grid-container" class="hidden w-full h-full pt-16 pb-20 sm:pb-24 px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-3 gap-2.5 bg-obsidian">
             <!-- Góc 1 -->
-            <div class="relative w-full h-full">
-                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
-                    <span>Góc 1</span>
-                    <button onclick="zoomAngle(0)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+            <div class="relative w-full h-full rounded-2xl overflow-hidden border border-gold/30 shadow-hud group">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/85 backdrop-blur-md border border-gold/40 px-3 py-1.5 rounded-full text-xs font-medium text-gold-light shadow flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span>Góc 1 — Sân Hành Lễ</span>
+                    <button onclick="zoomAngle(0)" title="Phóng to góc này" class="ml-1 text-gold hover:text-gold-bright transition">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    </button>
                 </div>
                 <iframe src="https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
 
             <!-- Góc 2 -->
-            <div class="relative w-full h-full">
-                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
-                    <span>Góc 2</span>
-                    <button onclick="zoomAngle(1)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+            <div class="relative w-full h-full rounded-2xl overflow-hidden border border-gold/30 shadow-hud group">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/85 backdrop-blur-md border border-gold/40 px-3 py-1.5 rounded-full text-xs font-medium text-gold-light shadow flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span>Góc 2 — Khuê Văn Các</span>
+                    <button onclick="zoomAngle(1)" title="Phóng to góc này" class="ml-1 text-gold hover:text-gold-bright transition">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    </button>
                 </div>
                 <iframe src="https://www.google.com/maps/embed?pb=!4v1797329064302!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVsTHpkd1FF!2m2!1d10.96447936106239!2d106.8017261289868!3f60!4f0!5f0.7820865974627469" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
 
             <!-- Góc 3 -->
-            <div class="relative w-full h-full">
-                <div class="absolute top-3 left-3 z-20 bg-charcoal/90 border border-gold/40 px-3 py-1 rounded-full text-xs font-semibold text-gold-light shadow flex items-center gap-2">
-                    <span>Góc 3</span>
-                    <button onclick="zoomAngle(2)" class="text-gold hover:underline ml-1"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></button>
+            <div class="relative w-full h-full rounded-2xl overflow-hidden border border-gold/30 shadow-hud group">
+                <div class="absolute top-3 left-3 z-20 bg-charcoal/85 backdrop-blur-md border border-gold/40 px-3 py-1.5 rounded-full text-xs font-medium text-gold-light shadow flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+                    <span>Góc 3 — Mái Ngói & Nhà Bia</span>
+                    <button onclick="zoomAngle(2)" title="Phóng to góc này" class="ml-1 text-gold hover:text-gold-bright transition">
+                        <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                    </button>
                 </div>
                 <iframe src="https://www.google.com/maps/embed?pb=!4v1797329097524!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHV0dWV5VEE.!2m2!1d10.96454543726037!2d106.8014722885198!3f8.251619154556408!4f-40.524149331680654!5f0.42733955905580623" class="w-full h-full border-0" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
         </div>
     </main>
 
+    <!-- THANH TIÊU ĐỀ NỔI PHÍA TRÊN (FLOATING TOP HUD) -->
+    <header class="fixed top-3 inset-x-3 sm:inset-x-5 z-30 flex items-center justify-between gap-2 pointer-events-none">
+        <!-- Logo & Tên Di Tích -->
+        <div class="pointer-events-auto flex items-center gap-3 bg-charcoal/75 backdrop-blur-xl border border-gold/30 rounded-2xl px-3 sm:px-4 py-2 shadow-hud">
+            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-gold/30 to-gold/5 border border-gold/50 flex items-center justify-center text-gold-bright shrink-0">
+                <i class="fa-solid fa-landmark text-sm"></i>
+            </div>
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <h1 class="font-serif text-sm sm:text-lg font-bold text-gold-bright tracking-wide truncate">
+                        Văn Miếu Trấn Biên
+                    </h1>
+                    <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-md bg-gold/15 border border-gold/35 text-[10px] font-semibold text-gold-light">360°</span>
+                </div>
+                <p class="hidden md:block text-[11px] text-stone-300/80 truncate">Biên Hòa · Đồng Nai — Di sản văn hóa hơn 3 thế kỷ</p>
+            </div>
+        </div>
+
+        <!-- Cụm Công Cụ Phải -->
+        <div class="pointer-events-auto flex items-center gap-1.5 sm:gap-2 bg-charcoal/75 backdrop-blur-xl border border-gold/30 rounded-2xl p-1.5 shadow-hud">
+            <!-- Nút Bật/Tắt Lời Bình -->
+            <button id="btn-toggle-story" onclick="toggleStoryPanel()" title="Đọc lời bình giới thiệu"
+                class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-gold/20 text-stone-200 hover:text-gold-bright border border-transparent hover:border-gold/35 text-xs font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-feather-pointed text-gold"></i>
+                <span class="hidden md:inline">Lời bình</span>
+            </button>
+
+            <!-- Nút Xem 3 góc -->
+            <button id="btn-toggle-grid" onclick="toggleGridMode()" title="So sánh 3 góc cùng lúc"
+                class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-gold/20 text-stone-200 hover:text-gold-bright border border-transparent hover:border-gold/35 text-xs font-medium transition flex items-center gap-1.5">
+                <i id="grid-icon" class="fa-solid fa-table-columns text-gold"></i>
+                <span id="grid-text" class="hidden md:inline">Xem 3 góc</span>
+            </button>
+
+            <!-- Nút Bật/Tắt Tiếng nhanh trên header cho tiện -->
+            <button id="btn-header-mute" onclick="toggleMute()" title="Bật / Tắt tiếng (Phím M)"
+                class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold text-gold-bright hover:text-obsidian border border-gold/40 text-xs font-semibold transition flex items-center gap-1.5">
+                <i id="header-mute-icon" class="fa-solid fa-volume-high"></i>
+                <span id="header-mute-text" class="hidden sm:inline">Đang bật tiếng</span>
+            </button>
+
+            <!-- Nút Toàn màn hình -->
+            <button id="btn-fullscreen" onclick="toggleFullscreen()" title="Toàn màn hình (Phím F)"
+                class="w-8 h-8 sm:w-auto sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-gold/20 text-stone-200 hover:text-gold-bright border border-transparent hover:border-gold/35 text-xs font-medium transition flex items-center justify-center gap-1.5">
+                <i id="fs-icon" class="fa-solid fa-expand text-gold"></i>
+                <span id="fs-text" class="hidden lg:inline">Toàn màn hình</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BẢNG LỜI BÌNH VĂN HỌC (SLIDE-OVER PANEL BÊN PHẢI) -->
+    <aside id="story-panel" class="fixed top-20 right-3 sm:right-5 bottom-24 w-[calc(100vw-1.5rem)] sm:w-96 z-30 bg-charcoal/90 backdrop-blur-2xl border border-gold/35 rounded-2xl shadow-hud flex flex-col overflow-hidden transition-all duration-300 translate-x-[120%] opacity-0 pointer-events-none">
+        <div class="px-5 py-3.5 border-b border-gold/20 flex items-center justify-between bg-lacquer/60">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-scroll text-gold"></i>
+                <h2 class="font-serif text-base font-semibold text-gold-bright">Thuyết Minh Văn Miếu</h2>
+            </div>
+            <button onclick="toggleStoryPanel()" class="w-7 h-7 rounded-lg hover:bg-white/10 text-stone-400 hover:text-gold-light flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="story-content" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-4 text-sm leading-relaxed text-stone-300">
+            <p class="story-para transition-colors duration-300 border-l-2 border-gold/30 pl-3.5" data-segment="0">
+                Giữa lòng vùng đất Biên Hòa – Đồng Nai trù phú, Văn Miếu Trấn Biên sừng sững như chiếc nôi khai sinh nền văn học bác học và mạch nguồn thi ca xứ phương Nam suốt hơn ba thế kỷ.
+            </p>
+            <p class="story-para transition-colors duration-300 border-l-2 border-gold/30 pl-3.5" data-segment="1">
+                Ngay từ thuở mở cõi, nơi đây đã trở thành trung tâm văn hóa, giáo dục tiêu biểu của vùng Đồng Nai – Gia Định xưa, hội tụ tinh hoa nho học và nuôi dưỡng biết bao thế hệ tao nhân mặc khách.
+            </p>
+            <p class="story-para transition-colors duration-300 border-l-2 border-gold/30 pl-3.5" data-segment="2">
+                Chính trên mảnh đất này, địa linh nhân kiệt này, Bình Dương thi xã và Gia Định Tam Gia gồm <span class="text-gold-light font-medium">Trịnh Hoài Đức, Lê Quang Định, Ngô Nhân Tịnh</span> đã tạo nên những đỉnh cao rực rỡ của văn học trung đại Nam Bộ với những tập thơ, phú và bộ địa chí đồ sộ mang đậm khí phách hào phóng, lòng yêu nước và niềm tự hào về vùng đất mới.
+            </p>
+            <p class="story-para transition-colors duration-300 border-l-2 border-gold/30 pl-3.5" data-segment="3">
+                Trải qua bao thăng trầm lịch sử, từ văn chương cổ điển khắc trên văn bia đến những sáng tác đương đại tôn vinh truyền thống hiếu học, Văn Miếu Trấn Biên luôn là biểu tượng linh thiêng của chữ nghĩa và hồn cốt văn hóa Đồng Nai, tiếp thêm nguồn cảm hứng sáng tạo bất tận cho văn học nghệ thuật hôm nay và mai sau.
+            </p>
+        </div>
+
+        <div class="px-5 py-2.5 border-t border-gold/20 bg-obsidian/50 flex items-center justify-between text-[11px] text-stone-400">
+            <span><i class="fa-solid fa-keyboard mr-1 text-gold/70"></i> Phím tắt: <kbd class="px-1 bg-white/10 rounded">Space</kbd> Phát/Dừng · <kbd class="px-1 bg-white/10 rounded">M</kbd> Tiếng</span>
+        </div>
+    </aside>
+
+    <!-- THANH ĐIỀU KHIỂN TRUNG TÂM PHÍA DƯỚI (FLOATING BOTTOM DOCK) -->
+    <footer class="fixed bottom-3 sm:bottom-5 inset-x-3 sm:inset-x-5 z-30 flex flex-col lg:flex-row items-center justify-between gap-2.5 pointer-events-none">
+
+        <!-- Cụm Chọn 3 Góc Nhìn -->
+        <nav class="pointer-events-auto flex items-center bg-charcoal/80 backdrop-blur-xl border border-gold/30 p-1.5 rounded-2xl shadow-hud gap-1 max-w-full overflow-x-auto">
+            <button id="btn-angle-0" onclick="selectAngle(0)" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow flex items-center gap-1.5 whitespace-nowrap">
+                <span class="w-1.5 h-1.5 rounded-full bg-obsidian"></span>
+                <span>Góc 1</span>
+                <span class="hidden sm:inline font-normal opacity-85">· Bái Đường</span>
+            </button>
+            <button id="btn-angle-1" onclick="selectAngle(1)" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-bright hover:bg-white/5 flex items-center gap-1.5 whitespace-nowrap">
+                <span>Góc 2</span>
+                <span class="hidden sm:inline text-xs opacity-75">· Khuê Văn Các</span>
+            </button>
+            <button id="btn-angle-2" onclick="selectAngle(2)" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-bright hover:bg-white/5 flex items-center gap-1.5 whitespace-nowrap">
+                <span>Góc 3</span>
+                <span class="hidden sm:inline text-xs opacity-75">· Nhà Bia</span>
+            </button>
+        </nav>
+
+        <!-- Trình Phát Giọng Đọc Thuyết Minh (Real Audio Player) -->
+        <div id="audio-dock" class="pointer-events-auto flex items-center gap-2.5 sm:gap-3 bg-charcoal/85 backdrop-blur-xl border border-gold/35 px-3 sm:px-4 py-2 rounded-2xl shadow-hud w-full sm:w-auto max-w-md justify-between">
+            <!-- Nút Play / Pause -->
+            <button id="btn-play-pause" onclick="togglePlayPause()" title="Phát / Tạm dừng thuyết minh (Phím Space)"
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-light to-gold text-obsidian hover:brightness-110 flex items-center justify-center shadow shrink-0 transition active:scale-95">
+                <i id="play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+            </button>
+
+            <!-- Sóng âm + Thanh tiến trình -->
+            <div class="flex-1 min-w-[130px] sm:min-w-[190px]">
+                <div class="flex items-center justify-between gap-2 mb-0.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <!-- Sóng âm trực quan -->
+                        <div id="eq-visualizer" class="flex items-end gap-[2px] h-4 shrink-0">
+                            <span class="eq-bar h-1"></span>
+                            <span class="eq-bar h-2"></span>
+                            <span class="eq-bar h-1.5"></span>
+                            <span class="eq-bar h-2.5"></span>
+                            <span class="eq-bar h-1"></span>
+                        </div>
+                        <span id="audio-status" class="text-[11px] sm:text-xs font-medium text-gold-light truncate">
+                            Thuyết minh Văn Miếu
+                        </span>
+                    </div>
+                    <span id="audio-time" class="text-[10px] font-mono text-stone-400 shrink-0">00:00 / 00:00</span>
+                </div>
+
+                <!-- Thanh tua -->
+                <input id="audio-progress" type="range" min="0" max="100" value="0" step="0.1"
+                    class="audio-range w-full block">
+            </div>
+
+            <!-- Nút Chọn File (chỉ hiện nếu chưa tìm thấy thuyet-minh.mp3) -->
+            <button id="btn-pick-audio" onclick="document.getElementById('audio-file-input').click()" title="Chọn file giọng đọc từ máy của bạn"
+                class="hidden px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-[11px] font-medium whitespace-nowrap transition">
+                <i class="fa-solid fa-folder-open mr-1"></i>Chọn file audio
+            </button>
+
+            <!-- Nút Tắt / Bật Tiếng -->
+            <button id="btn-dock-mute" onclick="toggleMute()" title="Tắt / Bật tiếng"
+                class="w-8 h-8 rounded-xl bg-white/5 hover:bg-gold/20 text-gold-light border border-gold/25 flex items-center justify-center shrink-0 transition">
+                <i id="dock-mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+        </div>
+    </footer>
+
+    <!-- MÀN HÌNH CHÀO MỪNG SANG TRỌNG (Đảm bảo vượt chặn Autoplay của trình duyệt và kích hoạt giọng đọc thật mượt mà) -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian/80 backdrop-blur-xl transition-all duration-700">
+        <!-- Hào quang vàng ấm -->
+        <div class="pointer-events-none absolute w-[520px] h-[520px] rounded-full bg-gold/10 blur-[120px]"></div>
+
+        <div class="relative max-w-lg w-full bg-gradient-to-b from-lacquer/95 to-charcoal/95 border border-gold/40 rounded-3xl p-6 sm:p-9 text-center shadow-gold-glow">
+            <!-- Viền trang trí góc cổ điển -->
+            <div class="pointer-events-none absolute inset-3 rounded-2xl border border-gold/15"></div>
+
+            <!-- Biểu tượng -->
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-gold/25 to-gold/5 border border-gold/50 flex items-center justify-center text-gold-bright shadow-gold-glow mb-5">
+                <i class="fa-solid fa-landmark text-xl"></i>
+            </div>
+
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-2">
+                Hành Trình Di Sản 360°
+            </p>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-gold-bright mb-3 leading-tight">
+                Văn Miếu Trấn Biên
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-300/90 leading-relaxed mb-7 max-w-md mx-auto">
+                Chiếc nôi văn học bác học và mạch nguồn thi ca xứ phương Nam suốt hơn ba thế kỷ. Trải nghiệm không gian 360° kèm giọng đọc thuyết minh truyền cảm.
+            </p>
+
+            <!-- Nút hành động -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 relative z-10">
+                <button onclick="enterTour(true)"
+                    class="relative overflow-hidden btn-shimmer w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-dark via-gold to-gold-light text-obsidian font-semibold text-sm shadow-lg hover:brightness-110 transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>Bắt đầu & Nghe thuyết minh</span>
+                </button>
+
+                <button onclick="enterTour(false)"
+                    class="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-stone-300 hover:text-gold-light border border-gold/25 text-sm font-medium transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-volume-xmark"></i>
+                    <span>Xem không tiếng</span>
+                </button>
+            </div>
+
+            <p id="intro-audio-hint" class="mt-5 text-[11px] text-stone-400/80">
+                Bạn có thể tắt/bật tiếng hoặc đổi góc nhìn bất kỳ lúc nào.
+            </p>
+        </div>
+    </div>
+
     <script>
-        // Danh sách 3 URL nhúng chính xác
+        // ==========================================
+        // 1. DỮ LIỆU 3 GÓC NHÌN 360°
+        // ==========================================
         const streetViews = [
             {
+                label: "Góc 1 · Bái Đường",
                 caption: "Góc 1 — Sân Hành Lễ & Nhà Bái Đường",
                 url: "https://www.google.com/maps/embed?pb=!4v1797329042410!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJREVsTUtXZmc.!2m2!1d10.96447936106239!2d106.8017261289868!3f220!4f10!5f0.7820865974627469"
             },
             {
+                label: "Góc 2 · Khuê Văn Các",
                 caption: "Góc 2 — Trục Thần Đạo & Khuê Văn Các",
                 url: "https://www.google.com/maps/embed?pb=!4v1797329064302!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJREVsTHpkd1FF!2m2!1d10.96447936106239!2d106.8017261289868!3f60!4f0!5f0.7820865974627469"
             },
             {
+                label: "Góc 3 · Nhà Bia",
                 caption: "Góc 3 — Cận Cảnh Mái Ngói & Nhà Bia",
                 url: "https://www.google.com/maps/embed?pb=!4v1797329097524!6m8!1m7!1sCAoSFkNJSE0wb2dLRUlDQWdJRHV0dWV5VEE.!2m2!1d10.96454543726037!2d106.8014722885198!3f8.251619154556408!4f-40.524149331680654!5f0.42733955905580623"
             }
@@ -177,7 +436,230 @@
 
         let currentIdx = 0;
         let isGridMode = false;
+        let isStoryOpen = false;
+        let audioMissing = false;
 
+        // ==========================================
+        // 2. QUẢN LÝ ÂM THANH GIỌNG ĐỌC THẬT
+        // ==========================================
+        const audio = document.getElementById('narration-audio');
+        const playIcon = document.getElementById('play-icon');
+        const eqVisualizer = document.getElementById('eq-visualizer');
+        const audioStatus = document.getElementById('audio-status');
+        const audioTime = document.getElementById('audio-time');
+        const audioProgress = document.getElementById('audio-progress');
+        const btnPickAudio = document.getElementById('btn-pick-audio');
+        const fileInput = document.getElementById('audio-file-input');
+        const introOverlay = document.getElementById('intro-overlay');
+
+        // Thử tự động phát ngay khi trang tải (nếu trình duyệt cho phép)
+        window.addEventListener('DOMContentLoaded', () => {
+            tryAutoPlayOnLoad();
+        });
+
+        async function tryAutoPlayOnLoad() {
+            try {
+                audio.volume = 1;
+                await audio.play();
+                // Nếu trình duyệt cho phép tự chạy luôn không bị chặn -> ẩn màn chào mượt mà
+                dismissIntroOverlay();
+                updateAudioUI();
+            } catch (err) {
+                // Trình duyệt chặn autoplay có tiếng -> giữ màn hình chào để người dùng chạm 1 lần kích hoạt tiếng chuẩn
+                updateAudioUI();
+            }
+        }
+
+        function enterTour(withSound) {
+            dismissIntroOverlay();
+            if (withSound) {
+                audio.muted = false;
+                if (!audioMissing) {
+                    fadeInAndPlay();
+                } else {
+                    // Nếu chưa có file thuyet-minh.mp3 thì mở lời bình & nhắc chọn file
+                    if (!isStoryOpen) toggleStoryPanel();
+                }
+            } else {
+                audio.muted = true;
+                audio.pause();
+            }
+            updateAudioUI();
+        }
+
+        function dismissIntroOverlay() {
+            introOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+            setTimeout(() => {
+                introOverlay.classList.add('hidden');
+            }, 700);
+        }
+
+        function fadeInAndPlay() {
+            audio.volume = 0;
+            audio.play().then(() => {
+                let vol = 0;
+                const fade = setInterval(() => {
+                    vol = Math.min(1, vol + 0.1);
+                    audio.volume = vol;
+                    if (vol >= 1) clearInterval(fade);
+                }, 50);
+            }).catch(() => {});
+        }
+
+        function togglePlayPause() {
+            if (audioMissing) {
+                fileInput.click();
+                return;
+            }
+            if (audio.paused) {
+                if (audio.muted) {
+                    audio.muted = false;
+                }
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+            updateAudioUI();
+        }
+
+        function toggleMute() {
+            if (audioMissing && audio.muted) {
+                fileInput.click();
+                return;
+            }
+            audio.muted = !audio.muted;
+            if (!audio.muted && audio.paused && !audioMissing) {
+                audio.play().catch(() => {});
+            }
+            updateAudioUI();
+        }
+
+        // Xử lý chọn file âm thanh từ máy nếu chưa đặt thuyet-minh.mp3 cùng thư mục
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const objectUrl = URL.createObjectURL(file);
+            audio.src = objectUrl;
+            audioMissing = false;
+            btnPickAudio.classList.add('hidden');
+            audioStatus.textContent = file.name.replace(/\.[^/.]+$/, "");
+            audio.muted = false;
+            fadeInAndPlay();
+            updateAudioUI();
+        });
+
+        // Khi không tìm thấy file thuyet-minh.mp3
+        audio.addEventListener('error', () => {
+            audioMissing = true;
+            btnPickAudio.classList.remove('hidden');
+            audioStatus.textContent = "Chưa có file thuyet-minh.mp3";
+            document.getElementById('intro-audio-hint').innerHTML =
+                'Mẹo: Đặt file giọng đọc tên <code class="text-gold-light">thuyet-minh.mp3</code> cạnh file HTML, hoặc bấm <b>"Chọn file audio"</b> sau khi vào.';
+            updateAudioUI();
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            audioMissing = false;
+            btnPickAudio.classList.add('hidden');
+            audioStatus.textContent = "Giọng đọc thuyết minh";
+            updateTimeUI();
+        });
+
+        audio.addEventListener('play', updateAudioUI);
+        audio.addEventListener('pause', updateAudioUI);
+        audio.addEventListener('volumechange', updateAudioUI);
+        audio.addEventListener('ended', () => {
+            audioStatus.textContent = "Đã phát xong · Bấm để nghe lại";
+            updateAudioUI();
+        });
+
+        // Cập nhật thanh tiến trình & tô sáng đoạn lời bình theo tiến độ nghe
+        audio.addEventListener('timeupdate', () => {
+            updateTimeUI();
+            highlightStorySegment();
+        });
+
+        audioProgress.addEventListener('input', () => {
+            if (audio.duration) {
+                audio.currentTime = (audioProgress.value / 100) * audio.duration;
+            }
+        });
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return "00:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function updateTimeUI() {
+            const cur = audio.currentTime || 0;
+            const dur = audio.duration || 0;
+            audioTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+            if (dur > 0) {
+                audioProgress.value = (cur / dur) * 100;
+            }
+        }
+
+        function highlightStorySegment() {
+            if (!audio.duration) return;
+            const ratio = audio.currentTime / audio.duration;
+            let activeIdx = 0;
+            if (ratio >= 0.75) activeIdx = 3;
+            else if (ratio >= 0.42) activeIdx = 2;
+            else if (ratio >= 0.20) activeIdx = 1;
+
+            document.querySelectorAll('.story-para').forEach((el, idx) => {
+                if (idx === activeIdx && !audio.paused && !audio.muted) {
+                    el.classList.add('text-gold-bright', 'border-gold');
+                    el.classList.remove('text-stone-300', 'border-gold/30');
+                } else {
+                    el.classList.remove('text-gold-bright', 'border-gold');
+                    el.classList.add('text-stone-300', 'border-gold/30');
+                }
+            });
+        }
+
+        function updateAudioUI() {
+            const isPlaying = !audio.paused && !audio.muted && !audioMissing;
+
+            // Icon Play / Pause
+            playIcon.className = (!audio.paused && !audioMissing)
+                ? "fa-solid fa-pause text-xs"
+                : "fa-solid fa-play text-xs ml-0.5";
+
+            // Sóng âm
+            if (isPlaying) {
+                eqVisualizer.classList.add('eq-playing');
+                if (audioStatus.textContent.includes('tắt tiếng') || audioStatus.textContent.includes('nghe lại')) {
+                    audioStatus.textContent = "Đang phát thuyết minh";
+                }
+            } else {
+                eqVisualizer.classList.remove('eq-playing');
+            }
+
+            // Trạng thái nút Tắt / Bật tiếng ở Dock & Header
+            const headerIcon = document.getElementById('header-mute-icon');
+            const headerText = document.getElementById('header-mute-text');
+            const headerBtn = document.getElementById('btn-header-mute');
+            const dockMuteIcon = document.getElementById('dock-mute-icon');
+
+            if (audio.muted) {
+                headerIcon.className = "fa-solid fa-volume-xmark";
+                headerText.textContent = "Đã tắt tiếng";
+                headerBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-gold/20 text-stone-300 hover:text-gold-bright border border-gold/25 text-xs font-medium transition flex items-center gap-1.5";
+                dockMuteIcon.className = "fa-solid fa-volume-xmark text-xs text-stone-400";
+            } else {
+                headerIcon.className = "fa-solid fa-volume-high";
+                headerText.textContent = "Đang bật tiếng";
+                headerBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-xl bg-gold/20 hover:bg-gold text-gold-bright hover:text-obsidian border border-gold/45 text-xs font-semibold transition flex items-center gap-1.5";
+                dockMuteIcon.className = "fa-solid fa-volume-high text-xs text-gold-light";
+            }
+        }
+
+        // ==========================================
+        // 3. ĐIỀU KHIỂN GÓC NHÌN 360° & GIAO DIỆN
+        // ==========================================
         function hideLoader() {
             document.getElementById('loader').classList.add('opacity-0');
         }
@@ -186,28 +668,24 @@
             document.getElementById('loader').classList.remove('opacity-0');
         }
 
-        // Chọn góc nhìn 1, 2 hoặc 3
         function selectAngle(idx) {
-            if (isGridMode) {
-                toggleGridMode();
-            }
-
+            if (isGridMode) toggleGridMode();
             currentIdx = idx;
+
             const frame = document.getElementById('streetview-frame');
             if (frame.src !== streetViews[idx].url) {
                 showLoader();
                 frame.src = streetViews[idx].url;
             }
 
-            document.getElementById('angle-caption').textContent = streetViews[idx].caption;
-
-            // Cập nhật trạng thái nút
             for (let i = 0; i < 3; i++) {
                 const btn = document.getElementById(`btn-angle-${i}`);
                 if (i === idx) {
-                    btn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow";
+                    btn.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gold text-obsidian shadow flex items-center gap-1.5 whitespace-nowrap";
+                    btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-obsidian"></span><span>Góc ${i + 1}</span><span class="hidden sm:inline font-normal opacity-85">· ${streetViews[i].label.split('· ')[1]}</span>`;
                 } else {
-                    btn.className = "px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-light hover:bg-white/5";
+                    btn.className = "px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all text-stone-300 hover:text-gold-bright hover:bg-white/5 flex items-center gap-1.5 whitespace-nowrap";
+                    btn.innerHTML = `<span>Góc ${i + 1}</span><span class="hidden sm:inline text-xs opacity-75">· ${streetViews[i].label.split('· ')[1]}</span>`;
                 }
             }
         }
@@ -220,7 +698,6 @@
             selectAngle((currentIdx + 1) % 3);
         }
 
-        // Bật / Tắt chế độ xem cả 3 góc cùng lúc
         function toggleGridMode() {
             isGridMode = !isGridMode;
             const singleEl = document.getElementById('single-container');
@@ -231,12 +708,12 @@
             if (isGridMode) {
                 singleEl.classList.add('hidden');
                 gridEl.classList.remove('hidden');
-                gridIcon.className = "fa-solid fa-square";
+                gridIcon.className = "fa-solid fa-square text-gold";
                 gridText.textContent = "Xem 1 góc";
             } else {
                 gridEl.classList.add('hidden');
                 singleEl.classList.remove('hidden');
-                gridIcon.className = "fa-solid fa-table-columns";
+                gridIcon.className = "fa-solid fa-table-columns text-gold";
                 gridText.textContent = "Xem 3 góc";
             }
         }
@@ -245,30 +722,54 @@
             selectAngle(idx);
         }
 
-        // Chế độ toàn màn hình trình duyệt (Fullscreen API)
-        function toggleFullscreen() {
-            const fsIcon = document.getElementById('fs-icon');
-            const fsText = document.getElementById('fs-text');
+        function toggleStoryPanel() {
+            isStoryOpen = !isStoryOpen;
+            const panel = document.getElementById('story-panel');
+            const btn = document.getElementById('btn-toggle-story');
 
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().then(() => {
-                    fsIcon.className = "fa-solid fa-compress";
-                    fsText.textContent = "Thoát";
-                }).catch(() => {});
+            if (isStoryOpen) {
+                panel.classList.remove('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+                btn.classList.add('bg-gold/25', 'border-gold/50', 'text-gold-bright');
             } else {
-                document.exitFullscreen().then(() => {
-                    fsIcon.className = "fa-solid fa-expand";
-                    fsText.textContent = "Toàn màn hình";
-                }).catch(() => {});
+                panel.classList.add('translate-x-[120%]', 'opacity-0', 'pointer-events-none');
+                btn.classList.remove('bg-gold/25', 'border-gold/50', 'text-gold-bright');
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
             }
         }
 
         document.addEventListener('fullscreenchange', () => {
             const fsIcon = document.getElementById('fs-icon');
             const fsText = document.getElementById('fs-text');
-            if (!document.fullscreenElement) {
-                fsIcon.className = "fa-solid fa-expand";
+            if (document.fullscreenElement) {
+                fsIcon.className = "fa-solid fa-compress text-gold";
+                fsText.textContent = "Thoát";
+            } else {
+                fsIcon.className = "fa-solid fa-expand text-gold";
                 fsText.textContent = "Toàn màn hình";
+            }
+        });
+
+        // Phím tắt tiện lợi
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+            } else if (e.key === 'm' || e.key === 'M') {
+                toggleMute();
+            } else if (e.key === 'f' || e.key === 'F') {
+                toggleFullscreen();
+            } else if (e.key === 'ArrowLeft') {
+                prevAngle();
+            } else if (e.key === 'ArrowRight') {
+                nextAngle();
             }
         });
     </script>
